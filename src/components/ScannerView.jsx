@@ -1,138 +1,163 @@
-import React, { useState, useRef } from 'react'
-import { Camera, Scan, Upload, Zap } from 'lucide-react'
+import React, { useState } from 'react'
+import { Camera, ScanLine, Upload } from 'lucide-react'
 
-const ScannerView = ({ onScanComplete }) => {
+const ScannerView = ({ onScan }) => {
   const [scanMode, setScanMode] = useState('barcode')
   const [isScanning, setIsScanning] = useState(false)
-  const fileInputRef = useRef()
 
-  const handleBarcodeScan = () => {
+  const handleScan = () => {
     setIsScanning(true)
     
-    // Simulate barcode scanning
+    // Simulate scanning delay
     setTimeout(() => {
-      const mockBarcode = '123456789012'
+      const mockBarcode = '1234567890123'
+      onScan(mockBarcode)
       setIsScanning(false)
-      onScanComplete(mockBarcode, null)
     }, 2000)
   }
 
-  const handlePhotoUpload = (event) => {
+  const handleFileUpload = (event) => {
     const file = event.target.files[0]
     if (file) {
-      const reader = new FileReader()
-      reader.onload = (e) => {
-        // Simulate OCR processing
-        setTimeout(() => {
-          onScanComplete(null, 'chips')
-        }, 1500)
-      }
-      reader.readAsDataURL(file)
+      setIsScanning(true)
+      // Simulate processing delay
+      setTimeout(() => {
+        const mockBarcode = '1234567890123'
+        onScan(mockBarcode)
+        setIsScanning(false)
+      }, 3000)
     }
   }
 
-  const handleQuickScan = (productName) => {
-    onScanComplete(null, productName)
-  }
-
   return (
-    <div className="py-6">
-      {/* Hero Section */}
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
       <div className="text-center mb-8">
         <h2 className="text-3xl font-semibold text-textPrimary mb-4">
           Find Healthier Snacks
         </h2>
-        <p className="text-base leading-7 text-textSecondary max-w-md mx-auto">
-          Scan any snack to discover healthier alternatives available near you
+        <p className="text-textSecondary text-lg leading-7">
+          Scan any snack to discover healthier alternatives nearby
         </p>
       </div>
 
-      {/* Scan Mode Selector */}
-      <div className="bg-surface rounded-lg shadow-card p-6 mb-6">
-        <div className="flex gap-4 mb-6">
+      <div className="bg-surface rounded-lg shadow-card p-6 mb-8">
+        <div className="flex flex-col sm:flex-row gap-4 mb-6">
           <button
             onClick={() => setScanMode('barcode')}
-            className={`flex-1 p-4 rounded-md border-2 transition-all ${
+            className={`flex-1 p-4 rounded-lg border-2 transition-all ${
               scanMode === 'barcode'
-                ? 'border-primary bg-primary/10 text-primary'
-                : 'border-gray-200 text-textSecondary hover:border-gray-300'
+                ? 'border-primary bg-primary bg-opacity-10'
+                : 'border-gray-200 hover:border-gray-300'
             }`}
           >
-            <Scan className="mx-auto mb-2" size={32} />
-            <div className="font-bold">Scan Barcode</div>
-            <div className="text-sm text-textSecondary">Quick & accurate</div>
+            <ScanLine className="w-8 h-8 mx-auto mb-2 text-primary" />
+            <div className="font-medium text-textPrimary">Scan Barcode</div>
+            <div className="text-sm text-textSecondary">Quick and accurate</div>
           </button>
           
           <button
             onClick={() => setScanMode('photo')}
-            className={`flex-1 p-4 rounded-md border-2 transition-all ${
+            className={`flex-1 p-4 rounded-lg border-2 transition-all ${
               scanMode === 'photo'
-                ? 'border-primary bg-primary/10 text-primary'
-                : 'border-gray-200 text-textSecondary hover:border-gray-300'
+                ? 'border-primary bg-primary bg-opacity-10'
+                : 'border-gray-200 hover:border-gray-300'
             }`}
           >
-            <Camera className="mx-auto mb-2" size={32} />
-            <div className="font-bold">Take Photo</div>
-            <div className="text-sm text-textSecondary">Package recognition</div>
+            <Camera className="w-8 h-8 mx-auto mb-2 text-primary" />
+            <div className="font-medium text-textPrimary">Take Photo</div>
+            <div className="text-sm text-textSecondary">Snap the package</div>
           </button>
         </div>
 
-        {/* Scan Actions */}
-        {scanMode === 'barcode' ? (
-          <button
-            onClick={handleBarcodeScan}
-            disabled={isScanning}
-            className="w-full bg-primary text-white py-4 px-6 rounded-md font-bold text-lg hover:bg-primary/90 disabled:opacity-50 transition-colors"
-          >
-            {isScanning ? (
-              <div className="flex items-center justify-center">
-                <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-                Scanning...
+        <div className="text-center">
+          {scanMode === 'barcode' ? (
+            <div>
+              <div className="w-full max-w-sm mx-auto mb-6">
+                <div className="aspect-square bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center">
+                  {isScanning ? (
+                    <div className="text-center">
+                      <div className="animate-spin w-8 h-8 border-2 border-primary border-t-transparent rounded-full mx-auto mb-2"></div>
+                      <div className="text-textSecondary">Scanning...</div>
+                    </div>
+                  ) : (
+                    <div className="text-center">
+                      <ScanLine className="w-16 h-16 text-gray-400 mx-auto mb-2" />
+                      <div className="text-textSecondary">Point camera at barcode</div>
+                    </div>
+                  )}
+                </div>
               </div>
-            ) : (
-              'Start Barcode Scan'
-            )}
-          </button>
-        ) : (
-          <div>
-            <input
-              type="file"
-              accept="image/*"
-              onChange={handlePhotoUpload}
-              ref={fileInputRef}
-              className="hidden"
-            />
-            <button
-              onClick={() => fileInputRef.current?.click()}
-              className="w-full bg-primary text-white py-4 px-6 rounded-md font-bold text-lg hover:bg-primary/90 transition-colors"
-            >
-              <Upload className="inline mr-2" size={20} />
-              Choose Photo
-            </button>
-          </div>
-        )}
+              <button
+                onClick={handleScan}
+                disabled={isScanning}
+                className="bg-primary text-white px-8 py-3 rounded-lg font-medium hover:bg-opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              >
+                {isScanning ? 'Scanning...' : 'Start Scan'}
+              </button>
+            </div>
+          ) : (
+            <div>
+              <div className="w-full max-w-sm mx-auto mb-6">
+                <label className="block">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleFileUpload}
+                    className="hidden"
+                  />
+                  <div className="aspect-square bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center cursor-pointer hover:border-primary hover:bg-primary hover:bg-opacity-5 transition-all">
+                    {isScanning ? (
+                      <div className="text-center">
+                        <div className="animate-spin w-8 h-8 border-2 border-primary border-t-transparent rounded-full mx-auto mb-2"></div>
+                        <div className="text-textSecondary">Processing...</div>
+                      </div>
+                    ) : (
+                      <div className="text-center">
+                        <Upload className="w-16 h-16 text-gray-400 mx-auto mb-2" />
+                        <div className="text-textSecondary">Tap to upload photo</div>
+                      </div>
+                    )}
+                  </div>
+                </label>
+              </div>
+              <p className="text-sm text-textSecondary">
+                Take a clear photo of the snack package
+              </p>
+            </div>
+          )}
+        </div>
       </div>
 
-      {/* Quick Scan Options */}
       <div className="bg-surface rounded-lg shadow-card p-6">
-        <div className="flex items-center mb-4">
-          <Zap className="text-accent mr-2" size={20} />
-          <h3 className="font-bold text-textPrimary">Quick Scan</h3>
-        </div>
-        <p className="text-sm text-textSecondary mb-4">
-          Try these popular snacks for demo
-        </p>
-        
-        <div className="grid grid-cols-2 gap-3">
-          {['Chips', 'Cookies', 'Candy Bar', 'Crackers'].map((snack) => (
-            <button
-              key={snack}
-              onClick={() => handleQuickScan(snack.toLowerCase())}
-              className="p-3 border border-gray-200 rounded-md text-center hover:border-primary hover:text-primary transition-colors"
-            >
-              {snack}
-            </button>
-          ))}
+        <h3 className="font-bold text-textPrimary mb-4">How it works</h3>
+        <div className="space-y-4">
+          <div className="flex items-start space-x-3">
+            <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span className="text-white text-sm font-medium">1</span>
+            </div>
+            <div>
+              <div className="font-medium text-textPrimary">Scan or photograph</div>
+              <div className="text-sm text-textSecondary">We identify your snack instantly</div>
+            </div>
+          </div>
+          <div className="flex items-start space-x-3">
+            <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span className="text-white text-sm font-medium">2</span>
+            </div>
+            <div>
+              <div className="font-medium text-textPrimary">Get alternatives</div>
+              <div className="text-sm text-textSecondary">See healthier options with detailed comparisons</div>
+            </div>
+          </div>
+          <div className="flex items-start space-x-3">
+            <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span className="text-white text-sm font-medium">3</span>
+            </div>
+            <div>
+              <div className="font-medium text-textPrimary">Find nearby</div>
+              <div className="text-sm text-textSecondary">Locate stores with pricing and availability</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

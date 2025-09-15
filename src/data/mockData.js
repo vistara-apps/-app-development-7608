@@ -1,192 +1,174 @@
-// Mock data for demonstration purposes
-// In a real app, this would come from APIs like Open Food Facts, UPC Database, etc.
-
 export const mockSnackDatabase = [
   {
-    snackId: 1,
-    barcode: '123456789012',
-    name: 'Original Potato Chips',
+    id: 1,
+    barcode: '1234567890123',
+    name: 'Classic Potato Chips',
     brand: 'Popular Brand',
-    imageURL: '/api/placeholder/80/80',
+    imageURL: 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=300&h=300&fit=crop',
     nutritionalInfo: {
-      calories: 280,
+      calories: 160,
       sugar: 2,
       fiber: 2,
-      protein: 4,
-      fat: 18,
-      sodium: 380,
-      carbs: 28
+      sodium: 180,
+      protein: 2,
+      fat: 10
     },
-    ingredients: ['potatoes', 'vegetable oil', 'salt'],
-    categories: ['snacks'],
-    rating: 3.2
+    ingredients: ['Potatoes', 'Vegetable Oil', 'Salt'],
+    tags: []
   },
   {
-    snackId: 2,
-    barcode: '234567890123',
+    id: 2,
     name: 'Baked Sweet Potato Chips',
     brand: 'Healthy Choice',
-    imageURL: '/api/placeholder/80/80',
+    imageURL: 'https://images.unsplash.com/photo-1613919113640-25732ec5e61f?w=300&h=300&fit=crop',
     nutritionalInfo: {
-      calories: 120,
+      calories: 140,
       sugar: 1,
       fiber: 4,
+      sodium: 80,
       protein: 2,
-      fat: 3,
-      sodium: 160,
-      carbs: 22
+      fat: 7
     },
-    ingredients: ['sweet potatoes', 'sunflower oil', 'sea salt'],
-    categories: ['vegan', 'gluten-free', 'organic'],
-    rating: 4.5
+    ingredients: ['Sweet Potatoes', 'Expeller Pressed Oil', 'Sea Salt'],
+    tags: ['Organic', 'Gluten-Free']
   },
   {
-    snackId: 3,
-    barcode: '345678901234',
+    id: 3,
     name: 'Veggie Straws',
     brand: 'Garden Fresh',
-    imageURL: '/api/placeholder/80/80',
+    imageURL: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=300&h=300&fit=crop',
     nutritionalInfo: {
       calories: 130,
       sugar: 1,
       fiber: 3,
+      sodium: 160,
       protein: 2,
-      fat: 7,
-      sodium: 220,
-      carbs: 17
+      fat: 7
     },
-    ingredients: ['potato flour', 'tomato paste', 'spinach powder', 'sunflower oil'],
-    categories: ['vegan', 'gluten-free'],
-    rating: 4.1
+    ingredients: ['Potato Starch', 'Spinach Powder', 'Tomato Paste'],
+    tags: ['Vegan', 'Non-GMO']
   },
   {
-    snackId: 4,
-    barcode: '456789012345',
-    name: 'Chocolate Chip Cookies',
-    brand: 'Sweet Treats',
-    imageURL: '/api/placeholder/80/80',
+    id: 4,
+    name: 'Roasted Chickpeas',
+    brand: 'Protein Plus',
+    imageURL: 'https://images.unsplash.com/photo-1587735243615-c03f25aadb1c?w=300&h=300&fit=crop',
     nutritionalInfo: {
-      calories: 320,
-      sugar: 18,
-      fiber: 1,
+      calories: 120,
+      sugar: 1,
+      fiber: 5,
+      sodium: 120,
+      protein: 6,
+      fat: 2
+    },
+    ingredients: ['Chickpeas', 'Sea Salt', 'Spices'],
+    tags: ['Vegan', 'Gluten-Free', 'Organic']
+  },
+  {
+    id: 5,
+    name: 'Kale Chips',
+    brand: 'Green Goodness',
+    imageURL: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300&h=300&fit=crop',
+    nutritionalInfo: {
+      calories: 50,
+      sugar: 0,
+      fiber: 2,
+      sodium: 90,
       protein: 3,
-      fat: 16,
-      sodium: 280,
-      carbs: 42
+      fat: 3
     },
-    ingredients: ['wheat flour', 'sugar', 'chocolate chips', 'butter', 'eggs'],
-    categories: ['vegetarian'],
-    rating: 4.0
+    ingredients: ['Kale', 'Cashews', 'Nutritional Yeast'],
+    tags: ['Vegan', 'Organic', 'Keto']
   },
   {
-    snackId: 5,
-    barcode: '567890123456',
-    name: 'Oatmeal Raisin Cookies',
-    brand: 'Wholesome Bites',
-    imageURL: '/api/placeholder/80/80',
-    nutritionalInfo: {
-      calories: 180,
-      sugar: 8,
-      fiber: 3,
-      protein: 4,
-      fat: 6,
-      sodium: 150,
-      carbs: 28
-    },
-    ingredients: ['oats', 'raisins', 'whole wheat flour', 'honey', 'coconut oil'],
-    categories: ['vegetarian', 'organic'],
-    rating: 4.3
-  },
-  {
-    snackId: 6,
-    barcode: '678901234567',
+    id: 6,
     name: 'Mixed Nuts',
     brand: 'Nature\'s Best',
-    imageURL: '/api/placeholder/80/80',
+    imageURL: 'https://images.unsplash.com/photo-1599599810726-9f379d1e82fe?w=300&h=300&fit=crop',
     nutritionalInfo: {
       calories: 170,
       sugar: 1,
       fiber: 3,
+      sodium: 5,
       protein: 6,
-      fat: 15,
-      sodium: 90,
-      carbs: 6
+      fat: 15
     },
-    ingredients: ['almonds', 'cashews', 'walnuts', 'sea salt'],
-    categories: ['vegan', 'gluten-free', 'keto'],
-    rating: 4.7
+    ingredients: ['Almonds', 'Walnuts', 'Cashews', 'Sea Salt'],
+    tags: ['Vegan', 'Paleo', 'Keto']
   },
   {
-    snackId: 7,
-    barcode: '789012345678',
-    name: 'Granola Bar',
-    brand: 'Energy Plus',
-    imageURL: '/api/placeholder/80/80',
-    nutritionalInfo: {
-      calories: 140,
-      sugar: 6,
-      fiber: 4,
-      protein: 3,
-      fat: 5,
-      sodium: 95,
-      carbs: 22
-    },
-    ingredients: ['oats', 'honey', 'almonds', 'dried cranberries', 'coconut'],
-    categories: ['vegetarian', 'organic'],
-    rating: 4.2
-  },
-  {
-    snackId: 8,
-    barcode: '890123456789',
+    id: 7,
     name: 'Rice Cakes',
-    brand: 'Light & Crispy',
-    imageURL: '/api/placeholder/80/80',
+    brand: 'Light Bites',
+    imageURL: 'https://images.unsplash.com/photo-1571115764595-644a1f56a55c?w=300&h=300&fit=crop',
     nutritionalInfo: {
       calories: 35,
       sugar: 0,
       fiber: 1,
+      sodium: 20,
       protein: 1,
-      fat: 0,
-      sodium: 25,
-      carbs: 7
+      fat: 0
     },
-    ingredients: ['brown rice'],
-    categories: ['vegan', 'gluten-free', 'organic'],
-    rating: 3.8
+    ingredients: ['Brown Rice', 'Salt'],
+    tags: ['Gluten-Free', 'Vegan']
+  },
+  {
+    id: 8,
+    name: 'Fruit Leather',
+    brand: 'Pure Fruit',
+    imageURL: 'https://images.unsplash.com/photo-1571740519099-7a1b4e3a6a0f?w=300&h=300&fit=crop',
+    nutritionalInfo: {
+      calories: 60,
+      sugar: 11,
+      fiber: 2,
+      sodium: 0,
+      protein: 0,
+      fat: 0
+    },
+    ingredients: ['Organic Strawberries', 'Organic Apples'],
+    tags: ['Organic', 'Vegan', 'Gluten-Free']
   }
 ]
 
-export const mockStoreDatabase = [
+export const mockStores = [
   {
-    storeId: 1,
+    id: 1,
     name: 'Whole Foods Market',
-    address: '123 Health St, Wellness City, WC 12345',
-    location: { lat: 40.7128, lng: -74.0060 },
-    distance: '0.3 miles',
-    inventory: []
+    address: '123 Health Street, Downtown',
+    distance: 0.3,
+    hours: 'Open until 10 PM',
+    phone: '(555) 123-4567'
   },
   {
-    storeId: 2,
-    name: 'Target',
-    address: '456 Shopping Blvd, Retail Town, RT 67890',
-    location: { lat: 40.7589, lng: -73.9851 },
-    distance: '0.7 miles',
-    inventory: []
+    id: 2,
+    name: 'Fresh Market Co.',
+    address: '456 Organic Ave, Midtown',
+    distance: 0.7,
+    hours: 'Open until 9 PM',
+    phone: '(555) 234-5678'
   },
   {
-    storeId: 3,
-    name: 'Trader Joe\'s',
-    address: '789 Organic Ave, Natural City, NC 13579',
-    location: { lat: 40.7505, lng: -73.9934 },
-    distance: '1.2 miles',
-    inventory: []
+    id: 3,
+    name: 'Corner Grocery',
+    address: '789 Main St, Uptown',
+    distance: 1.2,
+    hours: 'Open 24 hours',
+    phone: '(555) 345-6789'
   },
   {
-    storeId: 4,
-    name: 'Safeway',
-    address: '321 Grocery Lane, Food Valley, FV 24680',
-    location: { lat: 40.7282, lng: -74.0776 },
-    distance: '1.8 miles',
-    inventory: []
+    id: 4,
+    name: 'Natural Foods Plus',
+    address: '321 Green Blvd, Westside',
+    distance: 1.5,
+    hours: 'Open until 8 PM',
+    phone: '(555) 456-7890'
+  },
+  {
+    id: 5,
+    name: 'Quick Stop Market',
+    address: '654 Express Lane, Eastside',
+    distance: 2.1,
+    hours: 'Open until 11 PM',
+    phone: '(555) 567-8901'
   }
 ]

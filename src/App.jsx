@@ -2,100 +2,118 @@ import React, { useState, useEffect } from 'react'
 import AppBar from './components/AppBar'
 import ScannerView from './components/ScannerView'
 import SnackResults from './components/SnackResults'
+import FilterModal from './components/FilterModal'
 import UserPreferences from './components/UserPreferences'
-import { mockSnackDatabase, mockStoreDatabase } from './data/mockData'
+import { mockSnackDatabase, mockStores } from './data/mockData'
 
 function App() {
-  const [currentView, setCurrentView] = useState('scan')
+  const [currentView, setCurrentView] = useState('scanner')
   const [scannedSnack, setScannedSnack] = useState(null)
-  const [recommendations, setRecommendations] = useState([])
+  const [alternatives, setAlternatives] = useState([])
   const [userPreferences, setUserPreferences] = useState({
     dietary: [],
-    maxSugar: 10,
+    maxSugar: 15,
     minFiber: 2,
-    location: null
+    maxSodium: 300
   })
-  const [isFirstVisit, setIsFirstVisit] = useState(true)
+  const [showFilters, setShowFilters] = useState(false)
+  const [showPreferences, setShowPreferences] = useState(false)
+  const [favorites, setFavorites] = useState([])
+  const [scanHistory, setScanHistory] = useState([])
 
-  useEffect(() => {
-    // Check if user has visited before
-    const hasVisited = localStorage.getItem('snackScanrVisited')
-    if (hasVisited) {
-      setIsFirstVisit(false)
-    }
-  }, [])
-
-  const handleScanComplete = async (barcode, imageData) => {
-    // Simulate API call to identify product
-    const identifiedSnack = mockSnackDatabase.find(snack => 
-      snack.barcode === barcode || snack.name.toLowerCase().includes(imageData?.toLowerCase() || '')
-    ) || mockSnackDatabase[0] // Default to first snack for demo
-
-    setScannedSnack(identifiedSnack)
-
-    // Generate recommendations based on scanned snack
-    const alternatives = generateRecommendations(identifiedSnack, userPreferences)
-    setRecommendations(alternatives)
+  const handleScan = (barcode) => {
+    // Simulate API call to identify snack
+    const snack = mockSnackDatabase.find(s => s.barcode === barcode) || 
+                  mockSnackDatabase[Math.floor(Math.random() * mockSnackDatabase.length)]
+    
+    setScannedSnack(snack)
+    
+    // Find healthier alternatives
+    const healthierOptions = mockSnackDatabase.filter(s => 
+      s.id !== snack.id &&
+      s.nutritionalInfo.sugar < snack.nutritionalInfo.sugar &&
+      s.nutritionalInfo.fiber >= snack.nutritionalInfo.fiber
+    ).slice(0, 6)
+    
+    setAlternatives(healthierOptions)
+    
+    // Add to scan history
+    setScanHistory(prev => [{
+      id: Date.now(),
+      snack,
+      timestamp: new Date(),
+      alternatives: healthierOptions
+    }, ...prev.slice(0, 9)])
     
     setCurrentView('results')
   }
 
-  const generateRecommendations = (snack, preferences) => {
-    // Filter snacks that are healthier than the scanned one
-    const alternatives = mockSnackDatabase.filter(alternative => {
-      if (alternative.snackId === snack.snackId) return false
-      
-      // Basic health criteria
-      const healthierSugar = alternative.nutritionalInfo.sugar < snack.nutritionalInfo.sugar
-      const healthierCalories = alternative.nutritionalInfo.calories < snack.nutritionalInfo.calories
-      const higherFiber = alternative.nutritionalInfo.fiber > snack.nutritionalInfo.fiber
-      
-      // Dietary preferences
-      const meetsDietaryReqs = preferences.dietary.length === 0 || 
-        preferences.dietary.every(diet => alternative.categories.includes(diet))
-      
-      return (healthierSugar || healthierCalories || higherFiber) && meetsDietaryReqs
-    })
-
-    // Add store information
-    return alternatives.slice(0, 5).map(alt => ({
-      ...alt,
-      stores: mockStoreDatabase.slice(0, 3).map(store => ({
-        ...store,
-        price: (Math.random() * 3 + 2).toFixed(2),
-        inStock: Math.random() > 0.2
-      }))
-    }))
+  const handleNewScan = () => {
+    setCurrentView('scanner')
+    setScannedSnack(null)
+    setAlternatives([])
   }
 
-  const handlePreferencesComplete = (prefs) => {
-    setUserPreferences(prefs)
-    setIsFirstVisit(false)
-    localStorage.setItem('snackScanrVisited', 'true')
-    setCurrentView('scan')
+  const toggleFavorite = (snackId) => {
+    setFavorites(prev => 
+      prev.includes(snackId) 
+        ? prev.filter(id => id !== snackId)
+        : [...prev, snackId]
+    )
   }
 
-  if (isFirstVisit) {
-    return <UserPreferences onComplete={handlePreferencesComplete} />
+  const applyFilters = (filteredAlternatives) => {
+    setAlternatives(filteredAlternatives)
+    setShowFilters(false)
+  }
+
+  const updatePreferences = (newPreferences) => {
+    setUserPreferences(newPreferences)
+    setShowPreferences(false)
   }
 
   return (
     <div className="min-h-screen bg-bg">
-      <AppBar currentView={currentView} onViewChange={setCurrentView} />
+      <AppBar 
+        onShowPreferences={() => setShowPreferences(true)}
+        onShowFilters={() => setShowFilters(true)}
+        currentView={currentView}
+        onNewScan={handleNewScan}
+      />
       
-      <main className="max-w-4xl mx-auto px-4 md:px-6 pb-20">
-        {currentView === 'scan' && (
-          <ScannerView onScanComplete={handleScanComplete} />
+      <main className="pb-20">
+        {currentView === 'scanner' && (
+          <ScannerView onScan={handleScan} />
         )}
         
         {currentView === 'results' && scannedSnack && (
-          <SnackResults 
+          <SnackResults
             scannedSnack={scannedSnack}
-            recommendations={recommendations}
-            onBackToScan={() => setCurrentView('scan')}
+            alternatives={alternatives}
+            favorites={favorites}
+            onToggleFavorite={toggleFavorite}
+            stores={mockStores}
           />
         )}
       </main>
+
+      {showFilters && (
+        <FilterModal
+          alternatives={alternatives}
+          originalAlternatives={alternatives}
+          userPreferences={userPreferences}
+          onApplyFilters={applyFilters}
+          onClose={() => setShowFilters(false)}
+        />
+      )}
+
+      {showPreferences && (
+        <UserPreferences
+          preferences={userPreferences}
+          onUpdatePreferences={updatePreferences}
+          onClose={() => setShowPreferences(false)}
+        />
+      )}
     </div>
   )
 }

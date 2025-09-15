@@ -7,22 +7,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: 'hsl(0, 0%, 98%)',
-        accent: 'hsl(210, 70%, 55%)',
         primary: 'hsl(170, 80%, 45%)',
+        accent: 'hsl(210, 70%, 55%)',
+        bg: 'hsl(0, 0%, 98%)',
         surface: 'hsl(0, 0%, 100%)',
         textPrimary: 'hsl(0, 0%, 15%)',
         textSecondary: 'hsl(0, 0%, 45%)',
       },
       borderRadius: {
-        'lg': '16px',
-        'md': '10px',
         'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
       },
       spacing: {
-        'lg': '20px',
-        'md': '12px',
         'sm': '8px',
+        'md': '12px',
+        'lg': '20px',
       },
       boxShadow: {
         'card': '0 4px 16px hsla(0, 0%, 10%, 0.1)',
